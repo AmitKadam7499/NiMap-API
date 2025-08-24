@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "Nimap Clients & Projects API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Obtain Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"admin\",\"password\":\"adminpass\"}"
+        }
+      }
+    },
+    {
+      "name": "Clients - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clients - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"client_name\":\"company A\"}"
+        }
+      }
+    },
+    {
+      "name": "Clients - Retrieve",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            "1",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clients - Update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            "1",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"client_name\":\"company A\"}"
+        }
+      }
+    },
+    {
+      "name": "Clients - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            "1",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Projects - Create under client 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clients/1/projects/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clients",
+            "1",
+            "projects",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"project_name\":\"Project A\",\"users\":[1]}"
+        }
+      }
+    },
+    {
+      "name": "Projects - My assigned",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/projects/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "projects",
+            ""
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ]
+}
